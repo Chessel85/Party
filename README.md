@@ -4,10 +4,9 @@ A fun simulation of a party where attendees like and dislike each other, which a
 move around the room. A bar and a toilet add further pull. See `plan.md` for the design.
 
 ```
-uv run party sample_config.toml
+uv run party sample_config.toml            # fullscreen, Esc quits
+uv run party sample_config.toml --windowed # 1280x720 window for development
 ```
-
-(Display and simulation are not implemented yet - currently only the config loader exists.)
 
 ## Config
 
