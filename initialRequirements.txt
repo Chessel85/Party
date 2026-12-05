@@ -1,0 +1,21 @@
+project name: party
+main idea: a fun model of a party where the attendees like and dislike each other which affects how they move around the room.  Additional movement drivers include a bar and a toilet which each need visiting as time goes on.
+Visualisation: A whole screen window is drawn with a long bar taking up about 50% of the top line.  The toilet is a smaller door sized gap on the left side near the bottom.  People are represented by filled in coloured circles  plus a pair of eyes.  Each eye is just a white circle with a black circle inside it.  
+Additional visualisation details: The bar is as deep as one party goer diameter so a party goer can occupy the very end of the bar.  The toilet is in two parts - the top half is the entrance so is where party goers leave the room and the bottom half is the way back in.  this should avoid party goers bashing into each other if one is entering the toilet as another is just leaving.
+Person movement: A party goer moves forward and can steer left or right, speed up and slow down.  
+Initialisation: A config file gives the number of party goers, each one's name, their starting location within the room, and how much they like or dislike each of the other party goers.  -5 means dislikes a lot, +5 means likes a lot. 0 is neutral. Plus how much they like to visit the bar and how often they need to visit the toilet.  These values range from 1 to 5.
+Turn based movement: Every turn each party goers next movement is calculated.  It is a weighted sum combining  the proximity to each other party goer combined with the attraction they have for that party goer, how long it is since they have had a drink at the bar and how long since they last went to the toilet.
+Turn rate:  A turn occurs about every second but this can be varied by a value set in the config file.
+Non-overlapping: Party goers cannot overlap each other.    To help with this, party goers need to travel more slowly in busy areas.  Also, if they do bump into each other, they bounce like billiard balls but with an overall loss of momentum by 50%.  They should also not hit the walls or the bar at speed.
+Animation: The scene should be redrawn at a good frame rate for smooth animation e.g. 30 fps.  
+Bar time:  To slate their need for a drink, a party goer must be touching the bar.  It takes 10 seconds in total to consume a drink and reset the need for a drink.  We could call this 'thirst'.  A satisfied party goer has a thirst of 0.   Thirst increases over time as defined in the config file for each party goer.
+Toilet trips: Each person has a 'need to wee' variable.  It starts at 0 (no need to wee) and increases with time as defined in the config file.   The rate also increases each time the party goer has a drink.  The rate reverts to their default value after going to the toilet. A toilet trip takes the party goer out of the room for 15 seconds after which they re-enter the room at a modest walking pace travelling left to right.
+
+
+what I'm hoping to see is that, at the start of the simulation, the heavy drinkers immediately move to the bar.  
+Party goers with a strong attraction to another will gravitate to that party goer.
+Party goers with a dislike for another will move away from that party goer.
+Two party goers who like each other will  get close.
+Two party goers who dislike each other will keep away from each other e.g. They will drink at far ends of the bar or in opposite corners of the room.
+Two people who are close, and are approach by a third party goer who one likes and the other dislikes, will cause an interesting interaction as we now have a 3 body problem.
+No party goer should remain stationary as the attractive and repulsive forces of all the other party goers, the need to drink and the need to wee will keep the whole scene dynamic.
