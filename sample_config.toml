@@ -1,0 +1,103 @@
+# Sample party. Positions are fractions of the room: (0,0) top-left, (1,1) bottom-right.
+# Likes are one-directional, -5..5; anything not listed is 0.
+# bar / toilet: 1..5 (how much they drink / how often they need the loo).
+
+[sim]
+turn_seconds = 1.0
+drink_seconds = 10
+toilet_seconds = 15
+person_diameter = 0.025
+
+# --- Heavy drinkers: should head straight for the bar ---
+[[person]]
+name = "Alice"
+start = [0.30, 0.40]
+bar = 5
+toilet = 3
+color = "#e6194b"
+[person.likes]
+Bob = 3
+Jo = 2
+
+[[person]]
+name = "Bob"
+start = [0.45, 0.35]
+bar = 5
+toilet = 4
+color = "#3cb44b"
+[person.likes]
+Alice = 4
+
+# --- Feuding pair: should drink at opposite ends of the bar ---
+[[person]]
+name = "Carl"
+start = [0.35, 0.20]
+bar = 4
+toilet = 2
+[person.likes]
+Dana = -5
+
+[[person]]
+name = "Dana"
+start = [0.65, 0.20]
+bar = 4
+toilet = 2
+[person.likes]
+Carl = -5
+
+# --- Love triangle: Eve loves Finn, Finn likes Gus, Gus loves Eve, nobody reciprocates fully ---
+[[person]]
+name = "Eve"
+start = [0.20, 0.70]
+bar = 2
+toilet = 3
+[person.likes]
+Finn = 5
+Gus = -2
+
+[[person]]
+name = "Finn"
+start = [0.35, 0.75]
+bar = 3
+toilet = 3
+[person.likes]
+Gus = 4
+Eve = 1
+
+[[person]]
+name = "Gus"
+start = [0.50, 0.80]
+bar = 3
+toilet = 3
+[person.likes]
+Eve = 5
+Finn = -3
+
+# --- Others ---
+[[person]]
+name = "Hana"
+start = [0.80, 0.60]
+bar = 1
+toilet = 5
+[person.likes]
+Ivan = 2
+Alice = 1
+
+[[person]]
+name = "Ivan"
+start = [0.75, 0.75]
+bar = 2
+toilet = 1
+[person.likes]
+Hana = 3
+Carl = -1
+
+[[person]]
+name = "Jo"
+start = [0.55, 0.55]
+bar = 3
+toilet = 4
+[person.likes]
+Bob = 2
+Dana = 2
+Gus = -1
