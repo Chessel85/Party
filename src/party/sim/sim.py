@@ -15,8 +15,10 @@ from party.sim.world import World
 
 class Simulation:
     def __init__(self, cfg: Config, seed: int | None = None, aspect: float = 16 / 9,
-                 params: PhysicsParams | None = None, brain_params: BrainParams | None = None):
+                 params: PhysicsParams | None = None, brain_params: BrainParams | None = None, log=None):
         self.cfg = cfg
+        self.seed = seed
+        self.log = log  # optional Recorder (party.report.events); the sim never needs it
         self.rng = random.Random(seed)
         self.world = World(cfg.sim.person_diameter, aspect)
         self.params = params or PhysicsParams()
@@ -30,6 +32,13 @@ class Simulation:
             p.thirst = (p.bar_level - 1) / 4  # heavy drinkers start thirsty
             p.turn_timer = self.rng.uniform(0, cfg.sim.turn_seconds)  # stagger decisions
         self.time = 0.0
+        if self.log:
+            self.log.start(self)
+
+    def finish(self) -> None:
+        """Tell the log the run is over."""
+        if self.log:
+            self.log.end(self)
 
     def step(self, dt: float) -> None:
         for p in self.people:
@@ -37,13 +46,16 @@ class Simulation:
                 self._toilet_tick(p, dt)
             else:
                 self._needs_tick(p, dt)
-        physics.step(self.people, self.world, self.params, dt)
+        hit = self.log.collision if self.log else None
+        physics.step(self.people, self.world, self.params, dt, hit)
         for p in self.people:
             if p.mode is Mode.IN_ROOM:
                 self._drink_tick(p, dt)
                 if p.x <= 0.0:  # centre has crossed the wall through the gap
                     self._enter_toilet(p)
         self.time += dt
+        if self.log:
+            self.log.after_step(self)
 
     # --- per-person pieces ------------------------------------------------
     def _needs_tick(self, p: Person, dt: float) -> None:
@@ -52,7 +64,7 @@ class Simulation:
         p.turn_timer -= dt
         if p.turn_timer <= 0:
             p.turn_timer += self.cfg.sim.turn_seconds
-            brain.decide(p, self.people, self.world, self.params, self.brain, self.rng)
+            p.intent = brain.decide(p, self.people, self.world, self.params, self.brain, self.rng)
 
     def _drink_tick(self, p: Person, dt: float) -> None:
         touching = self.world.touching_bar(p.pos, p.radius, self.brain.bar_tolerance * 2 * p.radius)

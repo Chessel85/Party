@@ -56,7 +56,63 @@ Validation: unique names, likes refer to known names, ranges (likes −5..5, bar
 4. pygame UI: fullscreen, draw, eyes, 30fps.
 5. Tuning against the "hoped-to-see" scenarios in the requirements; README.
 6. Later: buffet attractor, installer.
+7. Simulation log and report (see below). **Done.**
 
 ## Remaining assumptions (tell me if wrong)
 - Default tunables (ranges, force weights, turn rate 120°/s) will be set by me and exposed in config for tuning.
 - Person diameter ≈ 2.5% of room width.
+
+## Milestone 7 – Activity log and per-simulation report
+Source: "Additional requirements 1". The user is blind, so the report is their only view of the party. Everything the
+app tells them (where the report is, errors) must be printed as plain text to the console, never only shown on screen.
+
+### Deliverables
+1. **Event log** written during the run (`logs/party-YYYYMMDD-HHMMSS.jsonl`, one JSON event per line, plus a header line
+   with config, seed, start time). Sim stays pygame-free; logging is an optional observer passed to `Simulation`.
+2. **Report generator** `party report <log>` (also run automatically when a sim ends) -> `reports/party-<stamp>.md`,
+   then `pandoc` converts it to `.html` (standalone, with title and language so screen readers handle it well).
+3. **Pandoc handling**: find `pandoc` on PATH; if missing, still write the .md and print a clear message.
+4. Console prints the full paths of the .md and .html on exit.
+
+### Events logged (sim time, person, details)
+- `start`: initial positions, needs, all likes.
+- `bar_arrive` / `bar_leave` (touching bar start/stop, with bar position along its length); `drink` (completed).
+- `toilet_exit` / `toilet_return`.
+- `collision` (person-person, with names; wall/bar bumps not logged).
+- `proximity` start/end: pairs within a "chatting" distance for >= a few seconds (hysteresis to avoid flicker),
+  with each person's like for the other.
+- `snapshot` every ~2 s: positions, mode, thirst, wee (cheap; lets the report derive "went to X", "moved away from Y").
+- `end`: duration, final state.
+
+### Report contents (per requirements)
+1. Start date/time and duration (wall-clock start; duration = sim time).
+2. Table: person | drink need | wee need | two most liked | two most disliked. "Need" = the config levels (1-5) plus final
+   thirst/wee in brackets. Ties broken by name order; people with fewer than two non-zero likes show "-".
+3. **Party summary**: chronological narrative built from events (rule-based text templates, e.g. "At the start Gus and
+   John went straight to the bar", "X and Y got chatting until Z came over, at which point X left for the bar").
+4. **Per-person review**, first person: start position, who was nearby and liked/disliked, where they went and why
+   (inferred from the dominant force at the time: bar, toilet, friend, enemy), chats started/broken and by whom,
+   toilet trips and any collisions ("bumped into Jack as he came out").
+5. Start positions shown as the user's examples do (e.g. 65, 80 = percent of room width/height).
+
+### Approach
+- Narrative generation is deterministic templates over derived "episodes" (chats, bar visits, toilet trips, avoidance
+  moves). Also log the brain's dominant force per person each turn so "why" is recorded rather than guessed.
+- The user said they will ask me to review the log and write the report, so the log must be readable: keep it compact,
+  named people (not indexes), human-readable times (mm:ss). The generator gives a baseline; I can improve prose on request.
+- Headless mode `--headless --duration N` runs the sim without pygame at full speed so reports can be produced and tested
+  without a display (also useful for me to verify behaviour since I can see nothing the user can't).
+- Run length: sim ends on Esc (as now) or after optional `duration_seconds` in config/CLI; report written on either.
+
+### Tasks
+1. `sim/events.py`: event dataclasses + `EventLog` observer; hooks in `sim.py`/`physics.py` (collisions) and brain (dominant force).
+2. Episode detection (proximity chats with hysteresis, bar visits) in `report/episodes.py`.
+3. `report/build.py`: md writer (table, summary, per-person); `report/render.py`: pandoc call + fallbacks.
+4. CLI: `--headless`, `--duration`, `--no-report`, `party report <log>`; Esc ends and writes report; console path output.
+5. Tests: log round-trip, episode detection on scripted scenarios, report contains all required sections, pandoc-missing path.
+6. README section on reports; sample report committed under `docs/` for sighted friends.
+
+### Assumptions (tell me if wrong)
+- Logs/reports go in `logs/` and `reports/` beside where the app is run; both git-ignored.
+- "Need for drink / wee" in the table means the config levels 1-5.
+- "Most attracted/repelled" come from the config likes (not behaviour); missing likes count as 0.

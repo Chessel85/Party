@@ -67,7 +67,7 @@ def _bounce(p: Person, normal: tuple[float, float], e: float) -> None:
         p.set_vel(vx - (1 + e) * vn * normal[0], vy - (1 + e) * vn * normal[1])
 
 
-def resolve_collisions(people: list[Person], world: World, prm: PhysicsParams) -> None:
+def resolve_collisions(people: list[Person], world: World, prm: PhysicsParams, on_collision=None) -> None:
     e = prm.restitution
     active = [p for p in people if p.mode is Mode.IN_ROOM]
     for _ in range(prm.iterations):
@@ -91,6 +91,8 @@ def resolve_collisions(people: list[Person], world: World, prm: PhysicsParams) -
                 bvx, bvy = b.vel
                 vn = (bvx - avx) * nx + (bvy - avy) * ny
                 if vn < 0:  # approaching; equal masses
+                    if on_collision is not None:
+                        on_collision(a, b)
                     j = -(1 + e) * vn / 2
                     a.set_vel(avx - j * nx, avy - j * ny)
                     b.set_vel(bvx + j * nx, bvy + j * ny)
@@ -101,9 +103,9 @@ def resolve_collisions(people: list[Person], world: World, prm: PhysicsParams) -
                 _bounce(p, c.normal, e)
 
 
-def step(people: list[Person], world: World, prm: PhysicsParams, dt: float) -> None:
+def step(people: list[Person], world: World, prm: PhysicsParams, dt: float, on_collision=None) -> None:
     active = [p for p in people if p.mode is Mode.IN_ROOM]
     caps = [speed_cap(p, active, world, prm) for p in active]
     for p, cap in zip(active, caps):
         move(p, cap, world, prm, dt)
-    resolve_collisions(people, world, prm)
+    resolve_collisions(people, world, prm, on_collision)

@@ -27,6 +27,7 @@ class Person:
     mode: Mode = Mode.IN_ROOM
     bar_level: int = 3
     toilet_level: int = 3
+    gender: str = ""
     likes: dict[str, int] = field(default_factory=dict)
     thirst: float = 0.0
     wee: float = 0.0
@@ -37,6 +38,7 @@ class Person:
     drink_time: float = 0.0
     toilet_time: float = 0.0  # seconds left in the toilet
     turn_timer: float = 0.0  # seconds until the next brain decision
+    intent: tuple[str, str | None] = ("wander", None)  # why the last decision went as it did
 
     @property
     def pos(self) -> tuple[float, float]:

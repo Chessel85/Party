@@ -1,5 +1,5 @@
 # Sample party. Positions are fractions of the room: (0,0) top-left, (1,1) bottom-right.
-# Likes are one-directional, -5..5; anything not listed is 0.
+# Likes are one-directional, -5..5; every person lists a number for every other person (0 = neutral, a missing one counts as 0).
 # bar / toilet: 1..5 (how much they drink / how often they need the loo).
 
 [sim]
@@ -11,93 +11,175 @@ person_diameter = 0.025
 # --- Heavy drinkers: should head straight for the bar ---
 [[person]]
 name = "Alice"
+gender = "female"
 start = [0.30, 0.40]
 bar = 5
 toilet = 3
 color = "#e6194b"
 [person.likes]
 Bob = 3
-Jo = 2
+Carl = -1
+Diane = 1
+Eve = 2
+Finn = -2
+Gus = 1
+Hannah = 2
+Ivan = -1
+Jessica = 2
 
 [[person]]
 name = "Bob"
+gender = "male"
 start = [0.45, 0.35]
 bar = 5
 toilet = 4
 color = "#3cb44b"
 [person.likes]
 Alice = 4
+Carl = 1
+Diane = -2
+Eve = 1
+Finn = 2
+Gus = -1
+Hannah = 1
+Ivan = -2
+Jessica = 2
 
 # --- Feuding pair: should drink at opposite ends of the bar ---
 [[person]]
 name = "Carl"
+gender = "male"
 start = [0.35, 0.20]
 bar = 4
 toilet = 2
 [person.likes]
-Dana = -5
+Alice = 1
+Bob = 1
+Diane = -5
+Eve = -1
+Finn = 2
+Gus = 3
+Hannah = -2
+Ivan = -2
+Jessica = 1
 
 [[person]]
-name = "Dana"
+name = "Diane"
+gender = "female"
 start = [0.65, 0.20]
 bar = 4
 toilet = 2
 [person.likes]
+Alice = 2
+Bob = -1
 Carl = -5
+Eve = 1
+Finn = 1
+Gus = -2
+Hannah = 3
+Ivan = 2
+Jessica = 2
 
 # --- Love triangle: Eve loves Finn, Finn likes Gus, Gus loves Eve, nobody reciprocates fully ---
 [[person]]
 name = "Eve"
+gender = "female"
 start = [0.20, 0.70]
 bar = 2
 toilet = 3
 [person.likes]
+Alice = 1
+Bob = 2
+Carl = -1
+Diane = 2
 Finn = 5
 Gus = -2
+Hannah = 1
+Ivan = -1
+Jessica = 3
 
 [[person]]
 name = "Finn"
+gender = "male"
 start = [0.35, 0.75]
 bar = 3
 toilet = 3
 [person.likes]
-Gus = 4
+Alice = -1
+Bob = 3
+Carl = 2
+Diane = -1
 Eve = 1
+Gus = 4
+Hannah = -2
+Ivan = 1
+Jessica = 1
 
 [[person]]
 name = "Gus"
+gender = "male"
 start = [0.50, 0.80]
 bar = 3
 toilet = 3
 [person.likes]
+Alice = 2
+Bob = -2
+Carl = 3
+Diane = 1
 Eve = 5
 Finn = -3
+Hannah = -1
+Ivan = 2
+Jessica = -2
 
 # --- Others ---
 [[person]]
-name = "Hana"
+name = "Hannah"
+gender = "female"
 start = [0.80, 0.60]
 bar = 1
 toilet = 5
 [person.likes]
-Ivan = 2
 Alice = 1
+Bob = -1
+Carl = -2
+Diane = 3
+Eve = 1
+Finn = -1
+Gus = 1
+Ivan = 2
+Jessica = -3
 
 [[person]]
 name = "Ivan"
+gender = "male"
 start = [0.75, 0.75]
 bar = 2
 toilet = 1
 [person.likes]
-Hana = 3
+Alice = 1
+Bob = -1
 Carl = -1
+Diane = 2
+Eve = 1
+Finn = 3
+Gus = -2
+Hannah = 3
+Jessica = -2
 
 [[person]]
-name = "Jo"
+name = "Jessica"
+gender = "female"
 start = [0.55, 0.55]
 bar = 3
 toilet = 4
 [person.likes]
+Alice = 1
 Bob = 2
-Dana = 2
+Carl = -1
+Diane = 2
+Eve = 1
+Finn = -2
 Gus = -1
+Hannah = -2
+Ivan = 1

@@ -7,3 +7,5 @@ dist/
 
 # Screen-reader convenience files
 taskInfo.txt
+logs/
+reports/

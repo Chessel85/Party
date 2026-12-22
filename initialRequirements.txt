@@ -19,3 +19,18 @@ Two party goers who like each other will  get close.
 Two party goers who dislike each other will keep away from each other e.g. They will drink at far ends of the bar or in opposite corners of the room.
 Two people who are close, and are approach by a third party goer who one likes and the other dislikes, will cause an interesting interaction as we now have a 3 body problem.
 No party goer should remain stationary as the attractive and repulsive forces of all the other party goers, the need to drink and the need to wee will keep the whole scene dynamic.
+
+Additional requirements 1:
+I am blind, so can't actually see the output.  I just think the idea of this simulation is great and want to get it done and then share the app with sighted friends.
+I therefore need you to write me a report for each simulation.  
+The report should be written in .md and then use pandoc to convert it to HTML.
+The report should include:
+Date and time of simulation start
+Its duration.
+a table listing the people, their need for drink, their need to go for a wee, and the two people they are most attracted to and the two they are most repelled by.
+A summary of the  party e.g.
+At the start Gus and John went straight to the bar.  Zara and Paul soon got chatting until Phil came over at which point Zara left for the bar. And so on.
+Then a review of the party from each person's point of view e.g.
+James: Started at 65, 80.  Near Sam.  Do not like Sam so moved towards Peter.  Caught Peter at the bar.  Was chatting with Peter but had to leave because Sam arrived.  I went to the toilet and bumped into Jack as he came out.
+ 
+I presume you will need to write a log of activity during the simulation.  Once it finishes I'll ask you to review it and generate the report.

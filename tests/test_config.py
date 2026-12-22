@@ -27,7 +27,7 @@ def test_sample_config_loads():
     assert len(set(colors)) == len(colors)
     alice = cfg.people[0]
     assert alice.color == (0xE6, 0x19, 0x4B)
-    assert alice.likes == {"Bob": 3, "Jo": 2}
+    assert alice.likes["Bob"] == 3 and alice.likes["Jessica"] == 2 and alice.likes["Carl"] == -1
 
 
 def test_unknown_like_name_detected():

@@ -11,6 +11,7 @@ from pathlib import Path
 MAX_PEOPLE = 50
 LIKE_RANGE = (-5, 5)
 LEVEL_RANGE = (1, 5)
+GENDERS = ("", "female", "male")
 _HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
@@ -28,6 +29,7 @@ class SimConfig:
     drink_seconds: float = 10.0
     toilet_seconds: float = 15.0
     person_diameter: float = 0.025  # fraction of room width
+    duration_seconds: float = 0.0  # 0 = run until Esc (headless needs --duration or this)
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,7 @@ class PersonConfig:
     toilet: int
     color: tuple[int, int, int]
     likes: dict[str, int] = field(default_factory=dict)  # missing = 0
+    gender: str = ""  # "female", "male" or "" (unstated); only used to pick pronouns in reports
 
 
 @dataclass(frozen=True)
@@ -122,7 +125,7 @@ def parse_config(data: dict) -> Config:
         name = p["name"]
         label = f"person '{name}'"
         for key in p:
-            if key not in {"name", "start", "bar", "toilet", "color", "likes"}:
+            if key not in {"name", "start", "bar", "toilet", "color", "likes", "gender"}:
                 errors.append(f"{label}: unknown key '{key}'")
 
         start = p.get("start")
@@ -157,6 +160,11 @@ def parse_config(data: dict) -> Config:
             else:
                 likes[other] = v
 
+        gender = p.get("gender", "")
+        if gender not in GENDERS:
+            errors.append(f"{label}: gender must be 'female' or 'male' (or left out)")
+            gender = ""
+
         color = (0, 0, 0)
         if "color" in p:
             c = _parse_color(p["color"], label, errors)
@@ -169,7 +177,7 @@ def parse_config(data: dict) -> Config:
         else:
             pending_color.append(len(people))
 
-        people.append(PersonConfig(name, (float(start[0]), float(start[1])), levels[0], levels[1], color, likes))
+        people.append(PersonConfig(name, (float(start[0]), float(start[1])), levels[0], levels[1], color, likes, gender))
 
     # Assign automatic colours, skipping any that collide with explicit ones.
     used = set(explicit_colors)

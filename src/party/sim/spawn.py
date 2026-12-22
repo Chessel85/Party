@@ -37,7 +37,7 @@ def spawn_people(cfg: Config, world: World, rng: random.Random) -> list[Person]:
             Person(
                 name=pc.name, x=pos[0], y=pos[1], radius=r, color=pc.color,
                 heading=heading, desired_heading=heading,
-                bar_level=pc.bar, toilet_level=pc.toilet, likes=dict(pc.likes),
+                bar_level=pc.bar, toilet_level=pc.toilet, likes=dict(pc.likes), gender=pc.gender,
             )
         )
     return people
